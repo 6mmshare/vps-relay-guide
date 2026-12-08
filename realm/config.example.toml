@@ -1,0 +1,11 @@
+[log]
+level = "warn"
+[network]
+no_tcp = false
+use_udp = false
+[[endpoints]]
+listen = "0.0.0.0:23457"
+remote = "198.51.100.11:443"
+[[endpoints]]
+listen = "0.0.0.0:23458"
+remote = "198.51.100.12:443"
