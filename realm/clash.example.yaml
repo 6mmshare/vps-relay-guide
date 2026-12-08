@@ -1,0 +1,67 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver: [223.5.5.5, 119.29.29.29]
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+proxies:
+  - name: Relay-1
+    type: vless
+    server: 192.0.2.10
+    port: 23457
+    uuid: YOUR_UUID_1
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: YOUR_SERVER_NAME_1
+    reality-opts:
+      public-key: YOUR_PUBLIC_KEY_1
+      short-id: 'YOUR_SHORT_ID_1'
+    client-fingerprint: chrome
+  - name: Relay-2
+    type: vless
+    server: 192.0.2.10
+    port: 23458
+    uuid: YOUR_UUID_2
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: YOUR_SERVER_NAME_2
+    reality-opts:
+      public-key: YOUR_PUBLIC_KEY_2
+      short-id: 'YOUR_SHORT_ID_2'
+    client-fingerprint: chrome
+proxy-groups:
+  - name: AUTO
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    lazy: true
+    proxies: [Relay-1, Relay-2]
+  - name: PROXY
+    type: select
+    proxies: [AUTO, Relay-1, Relay-2, DIRECT]
+rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,LAN,DIRECT,no-resolve
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY
