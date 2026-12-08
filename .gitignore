@@ -1,0 +1,7 @@
+.env
+*.local.yaml
+*.local.toml
+relay.yaml
+original-clash.yaml
+config.toml
+*.bak
