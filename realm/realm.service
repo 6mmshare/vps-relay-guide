@@ -1,0 +1,15 @@
+[Unit]
+Description=Realm Port Forwarding
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/realm
+ExecStart=/root/realm/realm -c /root/realm/config.toml
+Restart=always
+RestartSec=5s
+LimitNOFILE=65535
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target
